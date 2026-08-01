@@ -346,7 +346,10 @@ namespace sjtu {
     }
 
     void Tetris::run() {
-        new_tetris();
+        if (!new_tetris()) {
+            std::cout << "Game Over!\nYour score: " << score << '\n';
+            return;
+        }
         while (true) {
             print_field();
             std::string operation;
